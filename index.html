@@ -1,0 +1,739 @@
+<!doctype html>
+<html lang="zh-Hant">
+<head>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+<meta name="color-scheme" content="light dark" />
+<meta name="description" content="Lin 功能性訓練課表：Day A 下肢爆發＋蹲、Day B 上肢推拉＋肩袖、Day C 鉸鏈＋旋轉全身。每週 2–3 天，單次 90–120 分鐘。" />
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'%3E%3Crect width='100' height='100' rx='22' fill='%23e64a12'/%3E%3Ctext x='50' y='68' font-size='52' font-weight='bold' text-anchor='middle' fill='white' font-family='sans-serif'%3EL%3C/text%3E%3C/svg%3E" />
+<title>Lin 訓練課表</title>
+<style>
+  :root {
+    color-scheme: light dark;
+    --bg: #e9e9ec;
+    --surface: #ffffff;
+    --surface-alt: #f2f2f4;
+    --text: #17181c;
+    --dim: #5f6068;
+    --border: #d4d4da;
+    --accent: #e64a12;
+    --on-accent: #ffffff;
+    --done: #178a4c;
+    --on-done: #ffffff;
+    --radius: 14px;
+  }
+  @media (prefers-color-scheme: dark) {
+    :root {
+      --bg: #121417;
+      --surface: #1d2026;
+      --surface-alt: #262a31;
+      --text: #e8e6e1;
+      --dim: #9a978f;
+      --border: #33373f;
+      --accent: #ff5a1f;
+      --done: #7ee081;
+      --on-done: #0d2412;
+    }
+  }
+  * { box-sizing: border-box; }
+  html { -webkit-text-size-adjust: 100%; }
+  body {
+    margin: 0;
+    background: var(--bg);
+    color: var(--text);
+    font-family: "Noto Sans TC", "PingFang TC", "Microsoft JhengHei", system-ui, -apple-system, sans-serif;
+    line-height: 1.5;
+  }
+  button, select, input { font: inherit; color: inherit; }
+  button { cursor: pointer; border: 0; background: none; min-height: 2rem; }
+  .num { font-family: "Arial Narrow", "Helvetica Neue Condensed", "Noto Sans TC", system-ui, sans-serif; font-stretch: condensed; letter-spacing: .01em; }
+  .wrap { max-width: 42rem; margin: 0 auto; padding-left: 1rem; padding-right: 1rem; }
+
+  /* ---------- sticky header: day tabs + progress ---------- */
+  header {
+    position: sticky; top: 0; z-index: 20;
+    background: var(--bg);
+    border-bottom: 1px solid var(--border);
+    padding-top: env(safe-area-inset-top, 0px);
+  }
+  .tabs { display: grid; grid-template-columns: repeat(3, 1fr); gap: .5rem; padding-top: .75rem; }
+  .tab {
+    min-height: 3.5rem; border-radius: 1rem; padding: .5rem;
+    background: var(--surface); color: var(--text); text-align: left;
+  }
+  .tab .day { display: block; font-size: 1.5rem; font-weight: 700; line-height: 1; }
+  .tab .name { display: block; margin-top: .25rem; font-size: .75rem; line-height: 1.25; color: var(--dim); }
+  .tab[aria-selected="true"] { background: var(--accent); color: var(--on-accent); }
+  .tab[aria-selected="true"] .name { color: rgba(255,255,255,.85); }
+  .progress-row { display: flex; align-items: center; gap: .75rem; padding: .75rem 0; }
+  .progress-track { flex: 1; height: .625rem; border-radius: 999px; background: var(--surface-alt); overflow: hidden; }
+  .progress-fill { height: 100%; width: 0; border-radius: 999px; background: var(--done); transition: width .3s ease; }
+  .progress-label { font-size: .875rem; font-weight: 700; white-space: nowrap; }
+
+  main { padding-bottom: 15rem; }
+  h1 { font-size: 1.5rem; font-weight: 900; line-height: 1.25; margin: 1.25rem 0 0; }
+  .subtitle { margin: .25rem 0 0; font-size: .875rem; font-weight: 500; color: var(--dim); }
+  .intro { margin: .75rem 0 0; font-size: 1rem; }
+  .clear-row { display: flex; flex-wrap: wrap; align-items: center; gap: .5rem; margin-top: 1rem; }
+  .pill-btn {
+    min-height: 2.75rem; border-radius: 999px; padding: 0 1.25rem;
+    background: var(--surface); font-size: .875rem; font-weight: 700;
+    display: inline-flex; align-items: center; gap: .5rem;
+  }
+  .pill-btn.primary { background: var(--accent); color: var(--on-accent); }
+  .pill-btn:disabled { opacity: .4; cursor: default; }
+  .clear-q { font-size: .875rem; font-weight: 700; }
+
+  section { margin-top: 2rem; }
+  .block-head { display: flex; flex-wrap: wrap; align-items: baseline; gap: .25rem .75rem; margin-bottom: .75rem; }
+  .block-head h2 {
+    margin: 0; font-size: 1.25rem; font-weight: 900; line-height: 1;
+    border-left: 4px solid var(--accent); padding-left: .625rem;
+  }
+  .block-head p { margin: 0; font-size: .875rem; color: var(--dim); }
+
+  .warmup-card { background: var(--surface); border-radius: var(--radius); padding: 1rem; }
+  .warmup-note { margin: 0 0 .75rem; font-size: .875rem; color: var(--dim); }
+  .chips { list-style: none; margin: 0; padding: 0; display: flex; flex-wrap: wrap; gap: .5rem; }
+  .chips li { background: var(--surface-alt); border-radius: 999px; padding: .5rem .875rem; font-size: 1rem; font-weight: 500; }
+
+  .cards { display: flex; flex-direction: column; gap: .75rem; }
+  .card { background: var(--surface); border-radius: var(--radius); padding: 1rem; }
+  .card.all-done { outline: 2px solid var(--done); outline-offset: -2px; }
+  .card-top { display: flex; align-items: center; gap: .5rem; flex-wrap: wrap; }
+  .tag { background: var(--accent); color: var(--on-accent); border-radius: .375rem; padding: .125rem .5rem; font-size: .75rem; font-weight: 700; }
+  .scheme { font-size: 1.5rem; font-weight: 700; line-height: 1; }
+  .meta { font-size: .875rem; color: var(--dim); }
+  .done-badge { margin-left: auto; font-size: .875rem; font-weight: 700; color: var(--done); }
+  .select-wrap { position: relative; margin-top: .5rem; }
+  .select-wrap select {
+    width: 100%; min-height: 3rem; appearance: none; -webkit-appearance: none;
+    background: var(--surface-alt); border: 0; border-radius: .75rem;
+    padding: .5rem 2.5rem .5rem .75rem; font-size: 1.125rem; font-weight: 700;
+  }
+  .select-wrap::after {
+    content: ""; position: absolute; right: 1rem; top: 50%; width: .55rem; height: .55rem;
+    border-right: 2px solid var(--dim); border-bottom: 2px solid var(--dim);
+    transform: translateY(-70%) rotate(45deg); pointer-events: none;
+  }
+  .note-row { display: flex; flex-wrap: wrap; align-items: center; gap: .5rem .75rem; margin-top: .625rem; }
+  .note { margin: 0; font-size: .875rem; color: var(--dim); }
+  .video-link {
+    display: inline-flex; align-items: center; gap: .375rem; min-height: 2.25rem;
+    background: var(--surface-alt); border-radius: 999px; padding: 0 .875rem;
+    font-size: .875rem; font-weight: 700; color: var(--accent); text-decoration: none;
+  }
+  .card-bottom { display: flex; flex-wrap: wrap; align-items: center; gap: .625rem; margin-top: .875rem; }
+  .set-btns { display: flex; flex-wrap: wrap; gap: .625rem; }
+  .set-btn {
+    width: 3.25rem; height: 3.25rem; border-radius: 999px;
+    border: 2px solid var(--border); background: transparent; color: var(--dim);
+    font-size: 1.25rem; font-weight: 700; display: flex; align-items: center; justify-content: center;
+  }
+  .set-btn.done { border-color: var(--done); background: var(--done); color: var(--on-done); }
+  .weight-label { margin-left: auto; display: flex; align-items: center; gap: .5rem; font-size: .875rem; font-weight: 700; color: var(--dim); }
+  .weight-input {
+    width: 6rem; height: 3.25rem; border: 0; border-radius: .75rem;
+    background: var(--surface-alt); padding: 0 .75rem; text-align: center;
+    font-size: 1.125rem; font-weight: 700;
+  }
+  .weight-input::placeholder { font-weight: 500; color: var(--dim); }
+
+  .info-list { display: flex; flex-direction: column; gap: .75rem; }
+  .info { background: var(--surface); border-radius: var(--radius); overflow: hidden; }
+  .info-btn {
+    width: 100%; min-height: 3.5rem; padding: .75rem 1rem; text-align: left;
+    display: flex; align-items: center; justify-content: space-between; gap: 1rem;
+    font-size: 1.125rem; font-weight: 700;
+  }
+  .info-btn .chev { flex-shrink: 0; width: .6rem; height: .6rem; border-right: 2px solid var(--dim); border-bottom: 2px solid var(--dim); transform: rotate(45deg); transition: transform .2s ease; }
+  .info-btn[aria-expanded="true"] .chev { transform: rotate(225deg); }
+  .info-body { margin: 0; padding: 0 1rem 1rem; list-style: none; display: flex; flex-direction: column; gap: .625rem; }
+  .info-body li { font-size: 1rem; }
+  .info-body[hidden] { display: none; }
+
+  /* ---------- bottom rest timer ---------- */
+  .timer-bar {
+    position: fixed; left: 0; right: 0; bottom: 0; z-index: 20;
+    background: var(--surface); border-top: 1px solid var(--border);
+    padding-bottom: max(env(safe-area-inset-bottom, 0px), var(--bottom-padding, 0px));
+  }
+  .timer-inner { padding-top: .75rem; padding-bottom: .75rem; border-radius: 1rem 1rem 0 0; }
+  .timer-row { display: flex; align-items: center; gap: .75rem; }
+  .timer-clock { display: flex; align-items: center; gap: .5rem; }
+  .timer-clock svg { color: var(--accent); }
+  .timer-display { font-size: 3rem; font-weight: 700; line-height: 1; font-variant-numeric: tabular-nums; }
+  .timer-controls { margin-left: auto; display: flex; align-items: center; gap: .5rem; }
+  .timer-main {
+    min-height: 3rem; border-radius: 999px; padding: 0 1.25rem;
+    background: var(--accent); color: var(--on-accent); font-size: 1rem; font-weight: 700;
+    display: inline-flex; align-items: center; gap: .375rem;
+  }
+  .timer-main:disabled { opacity: .4; cursor: default; }
+  .timer-reset {
+    width: 3rem; height: 3rem; border-radius: 999px; background: var(--surface-alt);
+    display: flex; align-items: center; justify-content: center;
+  }
+  .presets { display: grid; grid-template-columns: repeat(4, 1fr); gap: .5rem; margin-top: .625rem; }
+  .preset { min-height: 3rem; border-radius: .75rem; background: var(--surface-alt); font-size: 1.5rem; font-weight: 700; }
+  .preset small { font-size: 1rem; margin-left: .125rem; }
+  .timer-done-msg { margin: .5rem 0 0; text-align: center; font-size: 1rem; font-weight: 900; }
+  @keyframes timer-flash {
+    0%, 100% { background-color: var(--surface); }
+    50% { background-color: var(--accent); }
+  }
+  .timer-finished { animation: timer-flash .6s ease-in-out 5; }
+  @media (prefers-reduced-motion: reduce) {
+    .timer-finished { animation: none; background-color: var(--accent); }
+    .progress-fill, .info-btn .chev { transition: none; }
+  }
+  :focus-visible { outline: 2px solid var(--accent); outline-offset: 2px; }
+</style>
+</head>
+<body>
+
+<header>
+  <div class="wrap">
+    <div class="tabs" role="tablist" aria-label="選擇訓練日" id="tabs"></div>
+    <div class="progress-row">
+      <div class="progress-track" role="progressbar" aria-label="當日完成進度" aria-valuemin="0" id="progress-track">
+        <div class="progress-fill" id="progress-fill"></div>
+      </div>
+      <p class="progress-label" id="progress-label" style="margin:0"></p>
+    </div>
+  </div>
+</header>
+
+<main class="wrap">
+  <h1>Lin 訓練課表</h1>
+  <p class="subtitle">功能性訓練・每週 2–3 天・單次 90–120 分鐘</p>
+  <p class="intro">籃球功能性訓練骨架：暖身 → 爆發 → 主項 → 循環輔助，cable 動作放循環組。肩膀與膝蓋有舊傷但不影響訓練，替代選項自己評估；刺痛或腫脹就停該動作。</p>
+  <div class="clear-row" id="clear-row"></div>
+
+  <div id="day-content"></div>
+
+  <section aria-label="課表說明">
+    <div class="block-head"><h2>課表說明</h2></div>
+    <div class="info-list" id="info-list"></div>
+  </section>
+</main>
+
+<div class="timer-bar">
+  <div class="wrap timer-inner" id="timer-inner">
+    <div class="timer-row">
+      <div class="timer-clock">
+        <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><circle cx="12" cy="13" r="8"/><path d="M12 9v4l2.5 2.5M9 2h6"/></svg>
+        <span class="timer-display num" id="timer-display" role="timer" aria-label="休息計時器剩餘 0:00">0:00</span>
+      </div>
+      <div class="timer-controls">
+        <button type="button" class="timer-main" id="timer-toggle" disabled aria-label="繼續計時器">▶ 繼續</button>
+        <button type="button" class="timer-reset" id="timer-reset" aria-label="歸零計時器">
+          <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 12a9 9 0 1 0 3-6.7L3 8"/><path d="M3 3v5h5"/></svg>
+        </button>
+      </div>
+    </div>
+    <div class="presets" id="timer-presets"></div>
+    <p class="timer-done-msg" id="timer-done-msg" role="status" hidden>休息結束，開始下一組！</p>
+  </div>
+</div>
+
+<script>
+"use strict";
+
+/* ================= 課表資料 ================= */
+var PLAN = [
+  {
+    id: "A", title: "下肢爆發＋蹲",
+    warmup: ["貓牛", "青蛙趴", "90/90", "過頭深蹲", "最偉大伸展", "側蹲", "單腳 RDL（徒手）", "低強度 Pogo 2×10 秒"],
+    blocks: [
+      { label: "爆發", info: "每下要快，品質下降就停", exercises: [
+        { key: "a-medball-slam", options: ["跪姿藥球砸地", "藥球過頭丟牆"], sets: 4, reps: "5 下" },
+        { key: "a-depth-drop", options: ["落地定住 Depth Drop to Stick（低箱）", "提踵落地定住"], sets: 3, reps: "4 下", note: "落地膝蓋不內夾，定住 2 秒" }
+      ]},
+      { label: "主項", exercises: [
+        { key: "a-squat", options: ["深蹲", "箱式深蹲到無痛角度", "高腳杯深蹲", "分腿蹲"], sets: 4, reps: "5–8 下", meta: "RIR 2 · 休 2–3 分鐘" },
+        { key: "a-rdl", options: ["羅馬尼亞硬舉"], sets: 3, reps: "6–8 下", meta: "RIR 2 · 休 2 分鐘" }
+      ]},
+      { label: "循環 1", info: "3 組 · 組間休 60–90 秒", exercises: [
+        { key: "a-bulgarian", options: ["保加利亞分腿蹲", "靜態分腿蹲", "登階"], sets: 3, reps: "8 下／腿" },
+        { key: "a-single-leg-rdl", options: ["單腳 RDL"], sets: 3, reps: "8 下／腿" },
+        { key: "a-pallof", options: ["Pallof 抗旋轉推"], sets: 3, reps: "10 下／側", video: "https://www.youtube.com/watch?v=GOwxwKcn-vk" }
+      ]},
+      { label: "循環 2", info: "3 組 · 組間休 60 秒", exercises: [
+        { key: "a-cable-kickback", options: ["滑輪後踢腿"], sets: 3, reps: "12 下／腿", video: "https://www.youtube.com/watch?v=fRwPxI4aYSo" },
+        { key: "a-calf-raise", options: ["站姿提踵（離心 3 秒）"], sets: 3, reps: "15 下" },
+        { key: "a-dead-bug", options: ["死蟲式", "懸垂舉腿"], sets: 3, reps: "12 下" }
+      ]}
+    ]
+  },
+  {
+    id: "B", title: "上肢推拉＋肩袖",
+    warmup: ["青蛙趴", "四足跪胸椎旋轉", "翻書", "雪天使", "YTW", "肩內外旋（彈力帶）", "前鉅肌啟動"],
+    blocks: [
+      { label: "爆發", info: "每下要快，品質下降就停", exercises: [
+        { key: "b-medball-push", options: ["藥球胸前推牆", "跪姿借力推", "輕藥球", "跳過"], sets: 4, reps: "5 下" }
+      ]},
+      { label: "主項", exercises: [
+        { key: "b-bench-press", options: ["臥推", "啞鈴臥推", "中立握啞鈴臥推", "地板臥推", "滑輪臥推"], sets: 4, reps: "5–8 下", meta: "RIR 2 · 休 2–3 分鐘" },
+        { key: "b-pull-up", options: ["引體向上", "滑輪下拉"], sets: 4, reps: "6–10 下", meta: "RIR 2 · 休 2 分鐘", video: "https://www.youtube.com/watch?v=xdSl2dPQxCM" }
+      ]},
+      { label: "循環 1", info: "3 組 · 組間休 60–90 秒", exercises: [
+        { key: "b-single-arm-press", options: ["站姿單邊肩推", "地雷管推", "半跪姿單臂推"], sets: 3, reps: "8 下／側" },
+        { key: "b-seated-row", options: ["坐姿滑輪划船"], sets: 3, reps: "10–12 下", video: "https://www.youtube.com/shorts/6Hl_Fjfjrt0" },
+        { key: "b-cable-rotation-cuff", options: ["cable 肩內外旋"], sets: 3, reps: "12 下／側", note: "輕重量，肩袖保養" }
+      ]},
+      { label: "循環 2", info: "3 組 · 組間休 60 秒", exercises: [
+        { key: "b-cable-bench", options: ["滑輪臥推（離心 3 秒）"], sets: 3, reps: "12 下" },
+        { key: "b-face-pull", options: ["面拉"], sets: 3, reps: "15 下", video: "https://www.youtube.com/shorts/QfDqL93fr3A" },
+        { key: "b-arms-superset", options: ["cable 二頭＋三頭下壓超級組"], sets: 3, reps: "12＋12 下" }
+      ]}
+    ]
+  },
+  {
+    id: "C", title: "鉸鏈＋旋轉全身",
+    warmupNote: "下肢＋上肢暖身各半，重點如下：",
+    warmup: ["胸椎旋轉", "髖活動度", "單腳平衡"],
+    blocks: [
+      { label: "爆發", info: "每下要快，品質下降就停", exercises: [
+        { key: "c-hang-clean", options: ["Hang Clean", "壺鈴擺盪", "藥球側拋牆"], sets: 4, reps: "3–5 下", note: "藥球側拋牆改做 4×4 下／側", video: "https://www.youtube.com/watch?v=0MvQXmBWW-I" },
+        { key: "c-lateral-bound", options: ["側向跳躍定住", "側向跨步定住"], sets: 3, reps: "4 下／側" }
+      ]},
+      { label: "主項", exercises: [
+        { key: "c-deadlift", options: ["六角槓硬舉", "傳統硬舉"], sets: 4, reps: "4–6 下", meta: "RIR 2 · 休 2–3 分鐘" },
+        { key: "c-db-row", options: ["單臂啞鈴划船", "鳥狗划船"], sets: 3, reps: "8 下／側", meta: "休 90 秒" }
+      ]},
+      { label: "循環 1", info: "3 組 · 組間休 60–90 秒", exercises: [
+        { key: "c-pull-through", options: ["滑輪穿襠拉 Pull-Through"], sets: 3, reps: "12 下", video: "https://www.youtube.com/watch?v=fbF4_pn_0xc" },
+        { key: "c-cable-rotation", options: ["平行站滑輪轉體", "高到低伐木"], sets: 3, reps: "12 下／側", video: "https://www.youtube.com/watch?v=PCQCwP1Xy0g" },
+        { key: "c-farmer-carry", options: ["農夫走路", "單邊行李箱行走"], sets: 3, reps: "30–40 秒", video: "https://www.youtube.com/watch?v=r4FYVpGdVyk" }
+      ]},
+      { label: "循環 2", info: "3 組 · 組間休 60 秒", exercises: [
+        { key: "c-kneeling-chop", options: ["Cable 跪姿斜下擺", "半跪姿伐木＋上舉"], sets: 3, reps: "10 下／側", video: "https://www.youtube.com/watch?v=knZfggvbS50" },
+        { key: "c-cable-lateral-raise", options: ["Cable 側平舉", "Y 字上舉", "跳過"], sets: 3, reps: "12–15 下", note: "拇指朝上，抬到肩高以下", video: "https://www.youtube.com/watch?v=BGw_YA3KiHs" },
+        { key: "c-side-plank", options: ["側棒式"], sets: 3, reps: "30 秒／側" }
+      ]}
+    ]
+  }
+];
+
+var INFO_SECTIONS = [
+  { title: "週安排", lines: [
+    "3 天版：Day A 下肢爆發＋蹲、Day B 上肢推拉＋肩袖、Day C 鉸鏈＋旋轉全身，排在不連續日；兩次下肢重訓間隔至少 48 小時。",
+    "2 天版：做 A＋B，隔週把 C 的旋轉核心併入 B 結尾；或 A、B、C 輪替。",
+    "單次約 95 分鐘（暖身 12、爆發 15、主項 25、循環 1 約 20、循環 2 約 18、收操 5）；有 120 分鐘時，主項多加 1 組、休息拉長，不要再塞動作。"
+  ]},
+  { title: "強度與進程", lines: [
+    "主項 RIR 2、循環 RIR 1–2；爆發每下要快，品質下降就停。",
+    "雙重漸進：先加次數到上限，再小幅加重。",
+    "4 週一循環，第 4 週減量。",
+    "跳躍量：每週落地 60–100 次起步。"
+  ]},
+  { title: "肩膝監控與替代動作速查", lines: [
+    "疼痛超過 3/10、刺痛或腫脹，就停該動作；關節痛超過 24 小時，下次降重量或換動作。",
+    "肩推不適 → 地雷管推／半跪姿單臂推",
+    "臥推不適 → 中立握／地板臥推／滑輪臥推",
+    "側平舉不適 → 降高度與重量／Y 字上舉／跳過",
+    "深蹲不適 → 箱式無痛角度／高腳杯深蹲／分腿蹲／登階",
+    "跳躍不適 → 提踵落地／藥球／壺鈴擺盪",
+    "弓步不適 → 靜態分腿蹲／縮短步距／扶支撐"
+  ]}
+];
+
+/* ================= 本機紀錄（localStorage） ================= */
+var STORAGE_KEY = "lin-workout-v1";
+var store = { day: "A", states: {} };
+try {
+  var saved = JSON.parse(localStorage.getItem(STORAGE_KEY) || "null");
+  if (saved && typeof saved === "object") {
+    if (saved.day === "A" || saved.day === "B" || saved.day === "C") store.day = saved.day;
+    if (saved.states && typeof saved.states === "object") store.states = saved.states;
+  }
+} catch (e) { /* 私密瀏覽等情況讀不到就用預設值 */ }
+
+function save() {
+  try { localStorage.setItem(STORAGE_KEY, JSON.stringify(store)); } catch (e) { /* 存不了不擋訓練 */ }
+}
+function stateFor(key) {
+  var s = store.states[key];
+  if (!s || typeof s !== "object") s = store.states[key] = { selected: null, weight: "", done: [] };
+  if (!Array.isArray(s.done)) s.done = [];
+  if (typeof s.weight !== "string") s.weight = "";
+  return s;
+}
+function currentDay() {
+  for (var i = 0; i < PLAN.length; i++) if (PLAN[i].id === store.day) return PLAN[i];
+  return PLAN[0];
+}
+
+/* ================= 小工具 ================= */
+function el(tag, className, text) {
+  var node = document.createElement(tag);
+  if (className) node.className = className;
+  if (text != null) node.textContent = text;
+  return node;
+}
+
+/* ================= 渲染 ================= */
+var confirmingClear = false;
+
+function renderTabs() {
+  var tabs = document.getElementById("tabs");
+  tabs.innerHTML = "";
+  PLAN.forEach(function (plan) {
+    var btn = el("button", "tab");
+    btn.type = "button";
+    btn.setAttribute("role", "tab");
+    btn.setAttribute("aria-selected", plan.id === store.day ? "true" : "false");
+    btn.setAttribute("aria-label", "Day " + plan.id + " " + plan.title);
+    var d = el("span", "day num", "DAY " + plan.id);
+    var n = el("span", "name", plan.title);
+    btn.appendChild(d); btn.appendChild(n);
+    btn.addEventListener("click", function () {
+      store.day = plan.id;
+      confirmingClear = false;
+      save();
+      renderAll();
+      window.scrollTo(0, 0);
+    });
+    tabs.appendChild(btn);
+  });
+}
+
+function dayTotals(day) {
+  var total = 0, done = 0;
+  day.blocks.forEach(function (block) {
+    block.exercises.forEach(function (ex) {
+      total += ex.sets;
+      done += stateFor(ex.key).done.filter(function (i) { return i < ex.sets; }).length;
+    });
+  });
+  return { total: total, done: done };
+}
+
+function renderProgress() {
+  var t = dayTotals(currentDay());
+  var pct = t.total > 0 ? Math.round((t.done / t.total) * 100) : 0;
+  document.getElementById("progress-fill").style.width = pct + "%";
+  document.getElementById("progress-label").textContent = "完成 " + t.done + "／" + t.total + " 組";
+  var track = document.getElementById("progress-track");
+  track.setAttribute("aria-valuenow", String(t.done));
+  track.setAttribute("aria-valuemax", String(t.total));
+}
+
+function renderClearRow() {
+  var row = document.getElementById("clear-row");
+  row.innerHTML = "";
+  var day = currentDay();
+  if (confirmingClear) {
+    row.appendChild(el("span", "clear-q", "清除 Day " + day.id + " 的打勾？重量會保留。"));
+    var yes = el("button", "pill-btn primary", "確定清除");
+    yes.type = "button";
+    yes.addEventListener("click", function () {
+      day.blocks.forEach(function (block) {
+        block.exercises.forEach(function (ex) { stateFor(ex.key).done = []; });
+      });
+      confirmingClear = false;
+      save();
+      renderAll();
+    });
+    var no = el("button", "pill-btn", "取消");
+    no.type = "button";
+    no.addEventListener("click", function () { confirmingClear = false; renderClearRow(); });
+    row.appendChild(yes); row.appendChild(no);
+  } else {
+    var btn = el("button", "pill-btn", "清除今天打勾");
+    btn.type = "button";
+    btn.disabled = dayTotals(day).done === 0;
+    btn.addEventListener("click", function () { confirmingClear = true; renderClearRow(); });
+    row.appendChild(btn);
+  }
+}
+
+function exerciseCard(ex, blockLabel) {
+  var state = stateFor(ex.key);
+  var selected = ex.options.indexOf(state.selected) >= 0 ? state.selected : ex.options[0];
+  var done = state.done.filter(function (i) { return i < ex.sets; });
+  var allDone = done.length >= ex.sets;
+
+  var card = el("article", "card" + (allDone ? " all-done" : ""));
+
+  var top = el("div", "card-top");
+  top.appendChild(el("span", "tag", blockLabel));
+  top.appendChild(el("span", "scheme num", ex.sets + " × " + ex.reps));
+  if (ex.meta) top.appendChild(el("span", "meta", ex.meta));
+  if (allDone) top.appendChild(el("span", "done-badge", "✓ 完成"));
+  card.appendChild(top);
+
+  var selectWrap = el("div", "select-wrap");
+  var select = document.createElement("select");
+  select.setAttribute("aria-label", ex.options[0] + "：選擇動作或替代動作");
+  ex.options.forEach(function (option) {
+    var opt = document.createElement("option");
+    opt.value = option;
+    opt.textContent = option;
+    if (option === selected) opt.selected = true;
+    select.appendChild(opt);
+  });
+  select.addEventListener("change", function () {
+    state.selected = select.value;
+    save();
+  });
+  selectWrap.appendChild(select);
+  card.appendChild(selectWrap);
+
+  if (ex.note || ex.video) {
+    var noteRow = el("div", "note-row");
+    if (ex.note) noteRow.appendChild(el("p", "note", ex.note));
+    if (ex.video) {
+      var link = el("a", "video-link", "▶ 教學影片");
+      link.href = ex.video;
+      link.target = "_blank";
+      link.rel = "noreferrer";
+      link.setAttribute("aria-label", selected + " 教學影片（新分頁開啟）");
+      noteRow.appendChild(link);
+    }
+    card.appendChild(noteRow);
+  }
+
+  var bottom = el("div", "card-bottom");
+  var setBtns = el("div", "set-btns");
+  setBtns.setAttribute("aria-label", selected + " 組數打勾");
+  for (var i = 0; i < ex.sets; i++) {
+    (function (index) {
+      var isDone = done.indexOf(index) >= 0;
+      var btn = el("button", "set-btn num" + (isDone ? " done" : ""), isDone ? "✓" : String(index + 1));
+      btn.type = "button";
+      btn.setAttribute("aria-pressed", isDone ? "true" : "false");
+      btn.setAttribute("aria-label", selected + " 第 " + (index + 1) + " 組" + (isDone ? "（已完成，點按取消）" : ""));
+      btn.addEventListener("click", function () {
+        var cur = stateFor(ex.key).done.filter(function (v) { return v < ex.sets; });
+        var pos = cur.indexOf(index);
+        if (pos >= 0) cur.splice(pos, 1); else cur.push(index);
+        cur.sort(function (a, b) { return a - b; });
+        stateFor(ex.key).done = cur;
+        save();
+        renderAll();
+      });
+      setBtns.appendChild(btn);
+    })(i);
+  }
+  bottom.appendChild(setBtns);
+
+  var weightLabel = el("label", "weight-label");
+  weightLabel.appendChild(el("span", null, "重量"));
+  var input = document.createElement("input");
+  input.className = "weight-input";
+  input.type = "text";
+  input.inputMode = "decimal";
+  input.autocomplete = "off";
+  input.placeholder = "kg";
+  input.value = state.weight;
+  input.setAttribute("aria-label", selected + " 重量");
+  input.addEventListener("change", function () {
+    stateFor(ex.key).weight = input.value.trim();
+    save();
+  });
+  input.addEventListener("keydown", function (event) {
+    if (event.key === "Enter") input.blur();
+  });
+  weightLabel.appendChild(input);
+  bottom.appendChild(weightLabel);
+  card.appendChild(bottom);
+
+  return card;
+}
+
+function renderDay() {
+  var day = currentDay();
+  var container = document.getElementById("day-content");
+  container.innerHTML = "";
+
+  var warmSection = el("section");
+  warmSection.setAttribute("aria-label", "暖身");
+  var warmHead = el("div", "block-head");
+  warmHead.appendChild(el("h2", null, "暖身"));
+  warmHead.appendChild(el("p", null, "清單照做，不用打勾"));
+  warmSection.appendChild(warmHead);
+  var warmCard = el("div", "warmup-card");
+  if (day.warmupNote) warmCard.appendChild(el("p", "warmup-note", day.warmupNote));
+  var chips = el("ul", "chips");
+  day.warmup.forEach(function (item) { chips.appendChild(el("li", null, item)); });
+  warmCard.appendChild(chips);
+  warmSection.appendChild(warmCard);
+  container.appendChild(warmSection);
+
+  day.blocks.forEach(function (block) {
+    var section = el("section");
+    section.setAttribute("aria-label", block.label);
+    var head = el("div", "block-head");
+    head.appendChild(el("h2", null, block.label));
+    if (block.info) head.appendChild(el("p", null, block.info));
+    section.appendChild(head);
+    var cards = el("div", "cards");
+    block.exercises.forEach(function (ex) { cards.appendChild(exerciseCard(ex, block.label)); });
+    section.appendChild(cards);
+    container.appendChild(section);
+  });
+}
+
+function renderInfo() {
+  var list = document.getElementById("info-list");
+  list.innerHTML = "";
+  INFO_SECTIONS.forEach(function (section) {
+    var box = el("div", "info");
+    var btn = el("button", "info-btn");
+    btn.type = "button";
+    btn.setAttribute("aria-expanded", "false");
+    btn.appendChild(el("span", null, section.title));
+    btn.appendChild(el("span", "chev"));
+    var body = el("ul", "info-body");
+    body.hidden = true;
+    section.lines.forEach(function (line) { body.appendChild(el("li", null, line)); });
+    btn.addEventListener("click", function () {
+      var open = body.hidden;
+      body.hidden = !open;
+      btn.setAttribute("aria-expanded", open ? "true" : "false");
+    });
+    box.appendChild(btn);
+    box.appendChild(body);
+    list.appendChild(box);
+  });
+}
+
+function renderAll() {
+  renderTabs();
+  renderProgress();
+  renderClearRow();
+  renderDay();
+}
+
+renderInfo();
+renderAll();
+
+/* ================= 休息計時器 ================= */
+var TIMER_PRESETS = [60, 90, 120, 180];
+var timer = { remaining: 0, running: false, finished: false, endAt: 0, interval: null, audio: null };
+
+var timerDisplay = document.getElementById("timer-display");
+var timerToggle = document.getElementById("timer-toggle");
+var timerInner = document.getElementById("timer-inner");
+var timerDoneMsg = document.getElementById("timer-done-msg");
+
+function ensureAudio() {
+  try {
+    if (!timer.audio) {
+      var AC = window.AudioContext || window.webkitAudioContext;
+      if (AC) timer.audio = new AC();
+    }
+    if (timer.audio && timer.audio.state === "suspended") timer.audio.resume();
+  } catch (e) { timer.audio = null; }
+}
+
+function beep() {
+  try {
+    var ctx = timer.audio;
+    if (!ctx) return;
+    if (ctx.state === "suspended") ctx.resume();
+    [0, 0.35, 0.7].forEach(function (offset) {
+      var osc = ctx.createOscillator();
+      var gain = ctx.createGain();
+      osc.frequency.value = 880;
+      gain.gain.setValueAtTime(0.25, ctx.currentTime + offset);
+      gain.gain.exponentialRampToValueAtTime(0.001, ctx.currentTime + offset + 0.3);
+      osc.connect(gain);
+      gain.connect(ctx.destination);
+      osc.start(ctx.currentTime + offset);
+      osc.stop(ctx.currentTime + offset + 0.3);
+    });
+  } catch (e) { /* 聲音是輔助，震動與閃爍也會提示 */ }
+}
+
+function renderTimer() {
+  var secs = Math.ceil(timer.remaining);
+  var text = Math.floor(secs / 60) + ":" + String(secs % 60).padStart(2, "0");
+  timerDisplay.textContent = text;
+  timerDisplay.setAttribute("aria-label", "休息計時器剩餘 " + text);
+  if (timer.running) {
+    timerToggle.disabled = false;
+    timerToggle.textContent = "⏸ 暫停";
+    timerToggle.setAttribute("aria-label", "暫停計時器");
+  } else {
+    timerToggle.disabled = timer.remaining <= 0;
+    timerToggle.textContent = "▶ 繼續";
+    timerToggle.setAttribute("aria-label", "繼續計時器");
+  }
+  timerDoneMsg.hidden = !timer.finished;
+  if (timer.finished) timerInner.classList.add("timer-finished");
+  else timerInner.classList.remove("timer-finished");
+}
+
+function stopInterval() {
+  if (timer.interval) { clearInterval(timer.interval); timer.interval = null; }
+}
+
+function tick() {
+  var left = (timer.endAt - Date.now()) / 1000;
+  if (left <= 0) {
+    timer.remaining = 0;
+    timer.running = false;
+    timer.finished = true;
+    stopInterval();
+    beep();
+    if (navigator.vibrate) navigator.vibrate([250, 120, 250, 120, 400]);
+  } else {
+    timer.remaining = left;
+  }
+  renderTimer();
+}
+
+function startTimer(seconds) {
+  ensureAudio();
+  timer.endAt = Date.now() + seconds * 1000;
+  timer.remaining = seconds;
+  timer.finished = false;
+  timer.running = true;
+  stopInterval();
+  timer.interval = setInterval(tick, 100);
+  renderTimer();
+}
+
+timerToggle.addEventListener("click", function () {
+  if (timer.running) {
+    timer.remaining = Math.max(0, (timer.endAt - Date.now()) / 1000);
+    timer.running = false;
+    stopInterval();
+    renderTimer();
+  } else if (timer.remaining > 0) {
+    ensureAudio();
+    timer.endAt = Date.now() + timer.remaining * 1000;
+    timer.finished = false;
+    timer.running = true;
+    stopInterval();
+    timer.interval = setInterval(tick, 100);
+    renderTimer();
+  }
+});
+
+document.getElementById("timer-reset").addEventListener("click", function () {
+  timer.running = false;
+  timer.remaining = 0;
+  timer.finished = false;
+  stopInterval();
+  renderTimer();
+});
+
+var presetsBox = document.getElementById("timer-presets");
+TIMER_PRESETS.forEach(function (seconds) {
+  var btn = el("button", "preset num");
+  btn.type = "button";
+  btn.setAttribute("aria-label", "休息 " + seconds + " 秒");
+  btn.appendChild(document.createTextNode(String(seconds)));
+  btn.appendChild(el("small", null, "秒"));
+  btn.addEventListener("click", function () { startTimer(seconds); });
+  presetsBox.appendChild(btn);
+});
+
+renderTimer();
+</script>
+</body>
+</html>
